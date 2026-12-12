@@ -81,7 +81,7 @@ while ((Get-Date) -lt $untilDt) {
     $wake = @(
       "WAKE AT $($beat.ts)  —— 执行侧已断流 $idleMin 分钟，RUN UNTIL $($untilDt.ToString('yyyy-MM-dd HH:mm')) 还没到。",
       "下一个动作：$(if ($nextAction) { $nextAction } else { 'QUEUE 无 pending，先补任务再开工' })",
-      "接续命令：pwsh fde/fde.ps1 tick"
+      "接续命令：pwsh ./fde.ps1 tick"
     ) -join "`r`n"
     Set-Content -LiteralPath $wakeFile -Value $wake -Encoding utf8
   } elseif (Test-Path -LiteralPath $wakeFile) {

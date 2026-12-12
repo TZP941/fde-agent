@@ -70,6 +70,8 @@ pwsh ./fde.ps1 status
 pwsh ./fde.ps1 tick
 ```
 
+完整用法（字段说明、退出码、闸门表达式、排障）见 [docs/USAGE.md](docs/USAGE.md)。
+
 ## 三条不能破的规则
 
 1. **每一轮以工具调用结尾。** 收尾前跑 `tick`：`RUN: CONTINUE` 就接着做 `ACTION:`，不许写总结收工。
@@ -87,6 +89,7 @@ config/stores.example.json
 state/*.example.*       # 模板
 docs/LOOP_CONTRACT.md   # 为什么 Agent 会自己停，以及怎么防
 docs/ARCHITECTURE.md    # 状态机与轮次生命周期
+docs/USAGE.md           # 从零到跑通：安装、命令、字段、排障
 tools/init.ps1          # 模板落地
 tools/prepublish-scan.ps1  # 发布前敏感信息扫描
 ```
