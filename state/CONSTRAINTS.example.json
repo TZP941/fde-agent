@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "_note": "模板：复制为 state/CONSTRAINTS.json。这是硬闸门，不是参考。任何写操作前必须过 gate。askable=false 的事实不许再问用户，问一次就是一次报废证据。",
+  "facts": [
+    {
+      "id": "example_fact",
+      "value": "一条已经确认、以后不许再问的事实；来源写清（用户原话日期 / 官方文档链接）",
+      "askable": false,
+      "source": "user 2026-01-01 明确"
+    }
+  ],
+  "gates": [
+    {
+      "id": "min_price",
+      "expr": "value >= 100",
+      "on_fail": "不建品/不上架，换品或提价",
+      "applies_to": ["create_offer", "update_price"]
+    },
+    {
+      "id": "margin",
+      "expr": "value >= 0.5",
+      "on_fail": "直接弃，不硬上",
+      "applies_to": ["create_offer"]
+    },
+    {
+      "id": "no_watermark",
+      "expr": "value == true",
+      "on_fail": "重新生成素材，不得交付",
+      "applies_to": ["upload_image"]
+    },
+    {
+      "id": "evidence_ready",
+      "expr": "value == true",
+      "on_fail": "没有证据不许 commit，先补证据",
+      "applies_to": ["commit"]
+    }
+  ],
+  "corrections": [
+    {
+      "date": "2026-01-01",
+      "user_said": "用户原话",
+      "became": "facts.example_fact"
+    }
+  ]
+}

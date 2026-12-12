@@ -1,0 +1,2 @@
+{"id":"q-0001","action":"第一个可执行动作，带命令","accept":"成功判据，可回读验证","status":"pending","par":0}
+{"id":"q-0002","action":"可与 q-0001 并行执行的只读任务","accept":"成功判据","status":"pending","par":1}

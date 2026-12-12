@@ -1,0 +1,2 @@
+{"id":"r-0001","project":"alpha","type":"action","date":"2026-01-01 10:00","queue_id":"q-0001","evidence":"回读数字/截图路径/接口返回，能复核"}
+{"id":"b-0001","project":"alpha","type":"block","date":"2026-01-01 10:30","reason":"卡在哪","next":"下一个可执行动作，不许只报卡点"}

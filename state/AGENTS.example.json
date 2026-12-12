@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "_note": "模板：复制为 state/AGENTS.json 后改成你的项目。一个有终点的项目 = 一个 agent = 一个验收数字。",
+  "invariant": "项目完成，agent 就撤；常驻只有这几个，子 agent 一律短命。",
+  "compression_rule": "本文件是项目架构的唯一事实源。摘要、表格列名、任何推断与本文冲突时，以本文为准。",
+  "scheduler_contract": {
+    "who": "主 agent = 调度台，不亲自做项目内部的事",
+    "only_three_jobs": [
+      "项目之间的优先级：同一时间只让一个项目占用用户注意力",
+      "项目之间抢资源时裁决",
+      "每天固定时间汇总各项目的验收数字"
+    ],
+    "project_agent_rights": "拆阶段、派子 agent、协调、回收、验收，全部自己定",
+    "connection_rule": "项目内部随便协调，项目之间不直连",
+    "report_rule": "子 agent 只把结果还给项目 agent；项目 agent 只向调度台报一个验收数字",
+    "lifecycle": "一个阶段一个子 agent，阶段完就撤"
+  },
+  "agents": [
+    {
+      "id": "alpha",
+      "name": "示例项目 A",
+      "stage": "阶段 1 → 阶段 2 → 阶段 3",
+      "endpoint": "可验收的终点",
+      "acceptance": "唯一验收数字，例如 live 数 / 目标数",
+      "runs_in": "background",
+      "progress_column": "C",
+      "state_file": "state/agents/alpha.now.md"
+    },
+    {
+      "id": "beta",
+      "name": "示例项目 B",
+      "stage": "阶段 1 → 阶段 2",
+      "endpoint": "可验收的终点",
+      "acceptance": "唯一验收数字",
+      "runs_in": "background",
+      "progress_column": "D",
+      "state_file": "state/agents/beta.now.md"
+    }
+  ],
+  "escalation": {
+    "rule": "只有三类事允许打断用户：登录失效/验证码、不可逆删除需授权、平台规则结论缺官方出处。其余自己解决。",
+    "never": [
+      "把「卡住了」当结果汇报",
+      "用「等你确认」替代下一个可执行动作",
+      "重复询问已经写进 CONSTRAINTS 的事实"
+    ]
+  }
+}

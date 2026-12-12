@@ -1,0 +1,74 @@
+# ===== 运行态：真实数据一律不进库 =====
+state/*
+!state/*.example.*
+!state/LOOP_CONTRACT.md
+!state/README.md
+
+# 锁、心跳、断流、叫醒
+LOCK.json
+*.lock
+BEAT.jsonl
+heartbeat.json
+STALL.log
+NEEDS_WAKE.txt
+
+# ===== 凭据与浏览器登录态（最高优先级）=====
+.env
+.env.*
+*.local.json
+config/stores.local.json
+**/.chrome_profile/
+**/chrome_profile/
+**/User Data/
+Cookies
+Cookies-journal
+Login Data
+Login Data-journal
+Web Data
+Local State
+*.pem
+*.key
+*.pfx
+*.p12
+*_cookies.json
+*cookie*.json
+
+# ===== 业务与产出 =====
+logs/
+*.log
+sourcing/
+candidates/
+主图*/
+*成品/
+*_imgcheck*/
+imgcheck*/
+refs/
+bag_assets/
+shoe_assets/
+
+# ===== 截图与二进制 =====
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.psd
+*.zip
+
+# ===== 临时探针（历史习惯：下划线开头的一次性脚本）=====
+_*.ps1
+_*.js
+_*.mjs
+_*.cjs
+_*.py
+_*.json
+_*.csv
+_*.txt
+_*.out
+
+# ===== 系统 =====
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

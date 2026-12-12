@@ -1,0 +1,22 @@
+{
+  "_note": "复制为 config/stores.local.json 后填真实值；该文件已被 .gitignore 排除。",
+  "chrome_path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "stores": [
+    {
+      "id": "1",
+      "name": "示例店 A",
+      "port": 9222,
+      "profile": "C:\\cdp-live",
+      "url": "https://example.com/dashboard",
+      "note": "独立 user-data-dir + 独立 CDP 端口，进程级隔离登录态"
+    },
+    {
+      "id": "2",
+      "name": "示例店 B",
+      "port": 9223,
+      "profile": "C:\\cdp-live2",
+      "url": "https://example.com/dashboard",
+      "note": ""
+    }
+  ]
+}
